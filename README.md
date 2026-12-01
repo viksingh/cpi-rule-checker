@@ -42,6 +42,16 @@ The jar is built automatically when the container is created.
 
 `./cpi-rule-checker` is a small wrapper that builds the jar if it is missing and passes all options through.
 
+### Claude Code in the container
+
+The dev container installs the [Claude Code](https://code.claude.com/docs/en/devcontainer.md) CLI and VS Code extension.
+Log in once from the terminal with `claude auth login`: press `c` to copy the login URL, sign in in a browser tab and
+paste the code back. If the browser ends on a failing `http://localhost:<port>/callback?...` page, run
+`curl "<that full URL>"` in a second terminal while the login is still waiting.
+
+To stay logged in across rebuilds, run `claude setup-token` once and save the token as a Codespaces secret named
+`CLAUDE_CODE_OAUTH_TOKEN` (GitHub, Settings, Codespaces, Secrets) with access to this repository.
+
 Without building, you can also download `cpi-rule-checker.jar` from the
 [latest release](https://github.com/viksingh/cpi-rule-checker/releases/latest) and run `java -jar cpi-rule-checker.jar ...` (Java 17+).
 

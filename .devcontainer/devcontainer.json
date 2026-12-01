@@ -5,7 +5,9 @@
         "ghcr.io/devcontainers/features/java:1": {
             "version": "none",
             "installMaven": "true"
-        }
+        },
+        "ghcr.io/devcontainers/features/node:1": {},
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
     },
     "postCreateCommand": "mvn -B -q package -DskipTests && chmod +x cpi-rule-checker",
     "customizations": {
@@ -13,12 +15,23 @@
             "extensions": [
                 "vscjava.vscode-java-pack",
                 "vscjava.vscode-maven",
-                "ms-vscode.live-server"
+                "ms-vscode.live-server",
+                "anthropic.claude-code"
             ]
         }
     },
-    "forwardPorts": [5500],
+    "forwardPorts": [
+        5500
+    ],
     "portsAttributes": {
-        "5500": { "label": "HTML report (Live Server)" }
+        "5500": {
+            "label": "HTML report (Live Server)"
+        }
+    },
+    "secrets": {
+        "CLAUDE_CODE_OAUTH_TOKEN": {
+            "description": "Optional: long-lived Claude Code token from `claude setup-token`, so you stay logged in across rebuilds.",
+            "documentationUrl": "https://code.claude.com/docs/en/authentication.md#generate-a-long-lived-token"
+        }
     }
 }
