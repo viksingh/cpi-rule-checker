@@ -1,0 +1,10 @@
+target/
+dependency-reduced-pom.xml
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+.DS_Store
+guideline-report.*
