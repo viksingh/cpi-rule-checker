@@ -4,8 +4,16 @@
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 JAR="$DIR/target/cpi-rule-checker.jar"
+
+if ! command -v java >/dev/null 2>&1; then
+  echo "Java 17 or later is required but 'java' was not found." >&2
+  echo "In a Codespace, rebuild the container (Codespaces: Rebuild Container) or run: sudo apt-get install -y openjdk-17-jdk" >&2
+  exit 1
+fi
+
 if [[ ! -f "$JAR" ]]; then
-  echo "Building cpi-rule-checker.jar ..." >&2
-  mvn -B -q -f "$DIR/pom.xml" package -DskipTests
+  echo "Building cpi-rule-checker.jar (first run only) ..." >&2
+  # Use the Maven Wrapper so no Maven installation is needed; it downloads Maven on first use.
+  (cd "$DIR" && ./mvnw -B -q package -DskipTests)
 fi
 exec java -jar "$JAR" "$@"

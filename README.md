@@ -20,7 +20,7 @@ auth, or `http://` address hidden behind a parameter is still caught.
 ## Build
 
 ```bash
-mvn package
+./mvnw package    # or: mvn package
 ```
 
 This produces `target/cpi-rule-checker.jar` (and runs the unit tests).

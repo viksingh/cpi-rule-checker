@@ -9,7 +9,7 @@
         "ghcr.io/devcontainers/features/node:1": {},
         "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
     },
-    "postCreateCommand": "mvn -B -q package -DskipTests && chmod +x cpi-rule-checker",
+    "postCreateCommand": "chmod +x mvnw cpi-rule-checker && ./mvnw -B -q package -DskipTests",
     "customizations": {
         "vscode": {
             "extensions": [
