@@ -178,3 +178,10 @@ ArchiveLoader  ->  IFlowParser (XXE-safe DOM)  ->  IFlowArtifact model  ->  rule
 
 The parser and rules were validated against the 390 iFlows / 86 packages in SAP's public
 [Integration Recipes](https://github.com/SAP/apibusinesshub-integration-recipes) repository (all load and parse).
+
+## Releasing
+
+Releases are built by GitHub Actions. Open **Actions → Release → Run workflow**, enter the version
+(e.g. `1.0.1`) and run it: the workflow builds and tests the jar, creates the `v<version>` tag and
+publishes a GitHub release with `cpi-rule-checker.jar` attached. Release notes are taken from
+`.github/release-notes/v<version>.md` when that file exists. Pushing a `v*` tag does the same.
