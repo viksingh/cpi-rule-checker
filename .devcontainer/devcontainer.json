@@ -1,0 +1,24 @@
+{
+    "name": "CPI Rule Checker",
+    "image": "mcr.microsoft.com/devcontainers/java:1-17-bookworm",
+    "features": {
+        "ghcr.io/devcontainers/features/java:1": {
+            "version": "none",
+            "installMaven": "true"
+        }
+    },
+    "postCreateCommand": "mvn -B -q package -DskipTests && chmod +x cpi-rule-checker",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "vscjava.vscode-java-pack",
+                "vscjava.vscode-maven",
+                "ms-vscode.live-server"
+            ]
+        }
+    },
+    "forwardPorts": [5500],
+    "portsAttributes": {
+        "5500": { "label": "HTML report (Live Server)" }
+    }
+}

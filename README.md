@@ -23,16 +23,36 @@ auth, or `http://` address hidden behind a parameter is still caught.
 mvn package
 ```
 
-This produces `target/iflow-guideline-checker.jar` (and runs the unit tests).
+This produces `target/cpi-rule-checker.jar` (and runs the unit tests).
+
+## Run in a GitHub dev container / Codespace
+
+The repo ships a [`.devcontainer`](.devcontainer/devcontainer.json) (Java 17 + Maven). Open it with
+**Code → Codespaces → Create codespace on main**, or **Dev Containers: Reopen in Container** in VS Code.
+The jar is built automatically when the container is created.
+
+1. Drag your downloaded iFlow / package ZIPs into the `input/` folder (its contents are git-ignored).
+2. Run the checker:
+
+   ```bash
+   ./cpi-rule-checker -f text,html,csv -o reports input/
+   ```
+
+3. Open `reports/guideline-report.html`: right-click → **Open with Live Server**, or right-click → **Download**.
+
+`./cpi-rule-checker` is a small wrapper that builds the jar if it is missing and passes all options through.
+
+Without building, you can also download `cpi-rule-checker.jar` from the
+[latest release](https://github.com/viksingh/cpi-rule-checker/releases/latest) and run `java -jar cpi-rule-checker.jar ...` (Java 17+).
 
 ## Run
 
 ```bash
-java -jar target/iflow-guideline-checker.jar "MyCompany HR Employees.zip"
+java -jar target/cpi-rule-checker.jar "MyCompany HR Employees.zip"
 ```
 
 ```bash
-java -jar target/iflow-guideline-checker.jar -f text,html,csv,json -o reports downloads/
+java -jar target/cpi-rule-checker.jar -f text,html,csv,json -o reports downloads/
 ```
 
 | Option | Meaning |

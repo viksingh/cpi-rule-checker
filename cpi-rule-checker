@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Runs the CPI Rule Checker, building the jar first if it is missing.
+# Usage: ./cpi-rule-checker [options] <iflow-or-package.zip | folder>...
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+JAR="$DIR/target/cpi-rule-checker.jar"
+if [[ ! -f "$JAR" ]]; then
+  echo "Building cpi-rule-checker.jar ..." >&2
+  mvn -B -q -f "$DIR/pom.xml" package -DskipTests
+fi
+exec java -jar "$JAR" "$@"

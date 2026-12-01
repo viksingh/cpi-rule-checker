@@ -20,13 +20,13 @@ import java.util.Set;
 /**
  * Command line entry point.
  * <pre>
- * java -jar iflow-guideline-checker.jar [options] &lt;iflow-or-package.zip | folder&gt;...
+ * java -jar cpi-rule-checker.jar [options] &lt;iflow-or-package.zip | folder&gt;...
  * </pre>
  */
 public final class GuidelineCheckerCli {
 
     private static final String USAGE = """
-            Usage: java -jar iflow-guideline-checker.jar [options] <zip|folder>...
+            Usage: java -jar cpi-rule-checker.jar [options] <zip|folder>...
 
             Checks SAP Integration Suite iFlow downloads (single iFlow zip, package export zip,
             or a zip/folder of those) against the Integration Suite Development Guidelines.

@@ -8,3 +8,6 @@ dependency-reduced-pom.xml
 .vscode/
 .DS_Store
 guideline-report.*
+reports/
+input/*
+!input/.gitkeep

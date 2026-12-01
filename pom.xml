@@ -5,11 +5,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.sakiv.cpi</groupId>
-    <artifactId>iflow-guideline-checker</artifactId>
+    <artifactId>cpi-rule-checker</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>SAP CPI iFlow Guideline Checker</name>
+    <name>CPI Rule Checker</name>
     <description>
         Static checker that validates SAP BTP Integration Suite iFlow exports (ZIP) against the
         SAP Integration Suite Development Guidelines. No runtime dependencies (JDK only).
@@ -30,7 +30,7 @@
     </dependencies>
 
     <build>
-        <finalName>iflow-guideline-checker</finalName>
+        <finalName>cpi-rule-checker</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
