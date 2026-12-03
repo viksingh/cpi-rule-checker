@@ -55,6 +55,11 @@ To stay logged in across rebuilds, run `claude setup-token` once and save the to
 Without building, you can also download `cpi-rule-checker.jar` from the
 [latest release](https://github.com/viksingh/cpi-rule-checker/releases/latest) and run `java -jar cpi-rule-checker.jar ...` (Java 17+).
 
+No Java on the machine? The release also has a zip per system (`...-windows-x64.zip`, `...-mac-aarch64.zip`,
+`...-mac-x64.zip`, `...-linux-x64.zip`) that bundles a small Java runtime. Unzip it and run
+`cpi-rule-checker.bat` (Windows) or `./cpi-rule-checker` (macOS/Linux) with the usual options.
+To build these zips yourself, run `./package-standalone.sh` (output in `target/dist/`).
+
 ## Run
 
 ```bash
@@ -193,5 +198,5 @@ The parser and rules were validated against the 390 iFlows / 86 packages in SAP'
 
 Releases are built by GitHub Actions. Open **Actions → Release → Run workflow**, enter the version
 (e.g. `1.0.1`) and run it: the workflow builds and tests the jar, creates the `v<version>` tag and
-publishes a GitHub release with `cpi-rule-checker.jar` attached. Release notes are taken from
+publishes a GitHub release with `cpi-rule-checker.jar` and the standalone zips attached. Release notes are taken from
 `.github/release-notes/v<version>.md` when that file exists. Pushing a `v*` tag does the same.
