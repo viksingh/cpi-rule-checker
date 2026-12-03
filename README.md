@@ -60,6 +60,45 @@ No Java on the machine? The release also has a zip per system (`...-windows-x64.
 `cpi-rule-checker.bat` (Windows) or `./cpi-rule-checker` (macOS/Linux) with the usual options.
 To build these zips yourself, run `./package-standalone.sh` (output in `target/dist/`).
 
+## Run on Windows without Java
+
+1. Download `cpi-rule-checker-<version>-windows-x64.zip` from the
+   [latest release](https://github.com/viksingh/cpi-rule-checker/releases/latest).
+2. Right-click the zip, choose **Properties**, tick **Unblock** if it is shown and click **OK**
+   (this avoids SmartScreen warnings about a downloaded file).
+3. Right-click the zip, choose **Extract All…** and extract it, e.g. to `C:\tools\`.
+4. Open the extracted folder in Explorer, type `cmd` in the address bar and press Enter.
+   Don't double-click the `.bat`: it needs arguments, so the window just flashes and closes.
+
+Check that it runs without Java installed:
+
+```bat
+where java
+cpi-rule-checker.bat --help
+cpi-rule-checker.bat --list-rules
+```
+
+If `where java` says "Could not find files" and `--help` still prints the usage, the bundled runtime is working.
+
+Check a real iFlow. In Integration Suite, **Download** an iFlow (or **Export** a whole package) as a zip, then:
+
+```bat
+cpi-rule-checker.bat "C:\Users\you\Downloads\My iFlow.zip"
+```
+
+Put paths with spaces in quotes. For an HTML report:
+
+```bat
+cpi-rule-checker.bat -f text,html -o reports "C:\Users\you\Downloads\My iFlow.zip"
+start reports\guideline-report.html
+```
+
+You can also pass a folder of iFlow or package zips. The exit code is `1` when there are ERROR findings and `0`
+otherwise (change the threshold with `--fail-on`); check it with `echo %ERRORLEVEL%`.
+
+In PowerShell, prefix the command with `.\` (e.g. `.\cpi-rule-checker.bat --help`) and use `$LASTEXITCODE`
+instead of `%ERRORLEVEL%`.
+
 ## Run
 
 ```bash
